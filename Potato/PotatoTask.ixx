@@ -111,6 +111,7 @@ export namespace Potato::Task
 		void ExecuteContextThreadUntilNoExistTask(ThreadProperty thread_property = {});
 
 		bool Commit(Node& node, Node::Parameter parameter = {});
+		void MarkTerminalSignal(bool value);
 
 		template<AcceptableTaskNode FunT>
 		bool Commit(FunT&& func, Node::Parameter parameter = {}, std::pmr::memory_resource* resource = std::pmr::get_default_resource())
@@ -153,6 +154,8 @@ export namespace Potato::Task
 			NodeTuple node_tuple;
 			TimeT::time_point request_time;
 		};
+
+		std::atomic_bool terminal_signal = false;
 
 		std::mutex delay_node_sequencer_mutex;
 		std::optional<TimeT::time_point> min_time_point;

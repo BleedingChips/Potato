@@ -35,6 +35,11 @@ namespace Potato::Task
 
 	bool Context::Commit(Node& node, Node::Parameter parameter)
 	{
+		if (terminal_signal)
+		{
+			return false;
+		}
+
 		std::shared_lock sl(infos_mutex);
 		if (current_state != Status::Normal)
 		{
@@ -60,6 +65,11 @@ namespace Potato::Task
 			++exist_node_count;
 		}
 		return true;
+	}
+
+	void Context::MarkTerminalSignal(bool value)
+	{
+		terminal_signal.store(value);
 	}
 
 	Context::~Context()
