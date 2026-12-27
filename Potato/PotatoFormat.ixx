@@ -137,7 +137,8 @@ export namespace Potato::Format
 				auto match = processor.Process(string);
 				if (match)
 				{
-					return match.GetMainCapture().End();
+					// MainCapture.End() is an endpoint in the input, not the consumed length.
+					return match.GetMainCapture().Size();
 				}
 				return std::nullopt;
 			}
